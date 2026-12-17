@@ -24,7 +24,7 @@ function renderStreaks() {
   checkExpiredStreaks();
   streakGrid.innerHTML = "";
 
-  streaks.forEach(item, index) => {
+  streaks.forEach((item, index) => {
     const isActive = item.count > 0;
     const card = document.createElement("article");
     card.className = "card";
