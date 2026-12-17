@@ -55,10 +55,9 @@ document.querySelector("#animeForm").addEventListener("submit", (e) => {
     const reader = new FileReader();
     reader.onload = () => saveShow(reader.result);
     reader.readAsDataURL(fileInput.files[0]);
-  } else {
-    saveShow(`https://placehold.co{encodeURIComponent(name)}`);
+  } else { 
+   saveShow(`https://placehold.co{encodeURIComponent(name)}`);
   }
-});
 
 // Filter anime cards while you type
 animeSearch.addEventListener("input", () => renderAnime(animeSearch.value));
