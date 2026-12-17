@@ -20,3 +20,57 @@ function checkExpiredStreaks() {
   });
   localStorage.setItem("dailyStreaks", JSON.stringify(streaks));
 }
+function renderStreaks() {
+  checkExpiredStreaks();
+  streakGrid.innerHTML = "";
+
+  streaks.forEach(item => {
+    const isActive = item.count > 0;
+    const card = document.createElement("article");
+    card.className = "card";
+    card.style.cursor = "pointer";
+    card.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3>${item.title}</h3>
+        <span class="fire-icon ${isActive ? "" : "fire-dimmed"}">🔥</span>
+      </div>
+      <p style="font-size:22px; margin:8px 0;"><strong>Streak: ${item.count}</strong></p>
+      <p style="color:#bbbbbb; margin:0;">Best Streak: ${item.best}</p>
+      <p style="font-size:13px; color:#888888; margin-top:10px;">Click card to add +1</p>
+    `;
+
+    card.addEventListener("click", () => {
+      const todayReset = new Date();
+      todayReset.setHours(0, 0, 0, 0);
+
+      // Stop if already clicked since today's reset time
+      if (item.lastClicked && item.lastClicked >= todayReset.getTime()) {
+        alert("You already checked in for this habit today!");
+        return;
+      }
+
+      item.count += 1;
+      if (item.count > item.best) {
+        item.best = item.count;
+      }
+      item.lastClicked = Date.now();
+      localStorage.setItem("dailyStreaks", JSON.stringify(streaks));
+      renderStreaks();
+    });
+
+    streakGrid.appendChild(card);
+  });
+}
+
+document.querySelector("#addStreakBtn").addEventListener("click", () => {
+  const input = document.querySelector("#newStreakTitle");
+  const title = input.value.trim();
+  if (!title) return;
+
+  streaks.push({ title, count: 0, best: 0, lastClicked: null });
+  localStorage.setItem("dailyStreaks", JSON.stringify(streaks));
+  input.value = "";
+  renderStreaks();
+});
+
+renderStreaks();
