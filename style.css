@@ -230,7 +230,31 @@ input, select, textarea {
 
 /* Popup model (after you click it) */
 
+.modal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
 
+.modal-box {
+  background-color: #1c1c1c;
+  border: 2px solid #d90429;
+  border-radius: 8px;
+  padding: 20px;
+  max-width: 450px;
+  width: 100%;
+}
+
+.modal-box form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+} 
 
 
 /* daily streak fire */
