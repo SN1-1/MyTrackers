@@ -297,11 +297,11 @@ footer {
     flex-direction: column;
     text-align: center;
     width: 100%;
-    .card {
-      flex: 1 1 100%;
+    
     }
+  .card {
+    flex: 1 1 100%;
   }
-
   #main-nav a {
     display: block;
   }
