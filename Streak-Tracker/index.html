@@ -1,1 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Daily Streak</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
 
+  <header id="top-header">
+    <div>
+      <h1>My Daily Streak</h1>
+      <p>The flame goes out if I don't do it daily </p>
+    </div>
+    <nav id="main-nav" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <a href="../Game-Tracker/index.html">Game Tracker</a>
+      <a href="../Anime-Tracker/index.html">Anime Tracker</a>
+      <a href="../Streak-Tracker/index.html" class="active">My Daily Streak</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="info-box">
+      <h2>How It Works</h2>
+      <p>Click a habit card once a day to add <strong>+1</strong> to your streak and light the fire. If a card isn't clicked within <strong>24 hours</strong>, the fire dims and the current streak resets to <strong>0</strong> (while saving your Best Streak).</p>
+    </div>
+
+    <div class="toolbar">
+      <input type="text" id="newStreakTitle" placeholder="New habit title (e.g. Code 30 mins)...">
+      <button id="addStreakBtn">+ Add Streak</button>
+    </div>
+
+    <div id="streakGrid" class="card-grid"></div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Created by Sudesh Neupane</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
