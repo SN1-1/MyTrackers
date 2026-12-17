@@ -9,7 +9,7 @@ let selectedAnimeIndex = null;
 function renderAnime(filterText = "") {
   document.querySelectorAll(".tier-items").forEach(row => row.innerHTML = "");
 
-  animeList.forEach(show, index) => {
+  animeList.forEach((show, index) => {
      if (!show.name.toLowerCase().includes(filterText.toLowerCase())) return;
 
     const row = document.querySelector(`.tier-items[data-tier="${show.rank}"]`);
