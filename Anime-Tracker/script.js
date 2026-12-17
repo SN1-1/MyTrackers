@@ -34,3 +34,33 @@ function renderAnime(filterText = "") {
 document.querySelector("#openAddAnimeBtn").addEventListener("click", () => addModal.classList.remove("hidden"));
 document.querySelector("#closeAddAnimeBtn").addEventListener("click", () => addModal.classList.add("hidden"));
 document.querySelector("#closeDetailBtn").addEventListener("click", () => detailModal.classList.add("hidden"));
+
+// Handle form submission, can use png
+document.querySelector("#animeForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = document.querySelector("#animeName").value.trim();
+  const rank = document.querySelector("#animeRank").value;
+  const why = document.querySelector("#animeWhy").value.trim();
+  const fileInput = document.querySelector("#animeImg");
+
+  const saveShow = (imgSrc) => {
+    animeList.push({ name, rank, why, img: imgSrc });
+    localStorage.setItem("animeList", JSON.stringify(animeList));
+    renderAnime(animeSearch.value);
+    e.target.reset();
+    addModal.classList.add("hidden");
+  };
+
+  if (fileInput.files && fileInput.files[0]) {
+    const reader = new FileReader();
+    reader.onload = () => saveShow(reader.result);
+    reader.readAsDataURL(fileInput.files[0]);
+  } else {
+    saveShow(`https://placehold.co{encodeURIComponent(name)}`);
+  }
+});
+
+// Filter anime cards while you type
+animeSearch.addEventListener("input", () => renderAnime(animeSearch.value));
+
+renderAnime();
