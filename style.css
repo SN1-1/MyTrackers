@@ -143,6 +143,9 @@ h1, h2, h3 {
     flex-direction: column;
     text-align: center;
     width: 100%;
+    .card {
+      flex: 1 1 100%;
+    }
   }
 
   #main-nav a {
