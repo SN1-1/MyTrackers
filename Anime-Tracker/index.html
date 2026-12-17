@@ -75,10 +75,22 @@
           <div style="display:flex; gap:10px; margin-top:8px;">
             <button type="submit">Save Show</button>
             <button type="button" id="closeAddAnimeBtn" style="background:#444444;">Cancel</button>
+          </div>
+        </form>
+      </div>
+</div>
 
 
     <!-- Detailed view when clicking a card -->
-    
+    <div id="detailModal" class="modal hidden">
+      <div class="modal-box">
+        <img id="detailImg" src="" alt="Anime cover" style="width:100%; max-height:220px; object-fit:cover; border-radius:6px; margin-bottom:10px;">
+        <h2 id="detailTitle"></h2>
+        <p><strong>Rank:</strong> <span id="detailRank"></span> Tier</p>
+        <p id="detailWhy"></p>
+        <button type="button" id="closeDetailBtn">Close</button>
+      </div>
+    </div>
   </main>
   <footer>
     <p>&copy; 2026 Created by Sudesh Neupane</p> 
