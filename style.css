@@ -85,7 +85,27 @@ button:focus-visible,
   color: #ffffff;
 }
 
+input, select, textarea {
+  background-color: #222222;
+  color: #ffffff;
+  border: 1px solid #555555;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 15px;
+}
 
+.toolbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.hidden {
+  display: none !important;
+} 
 
 
 
@@ -147,8 +167,28 @@ button:focus-visible,
 }
 
 /* Anime tier rows */
+.tier-row {
+  display: flex;
+  align-items: stretch;
+  background-color: #1a1a1a;
+  border: 1px solid #333333;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  text-align: left;
+}
 
-
+.tier-label {
+  width: 70px;
+  min-width: 70px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 26px;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: #d90429;
+}
 
 
 
