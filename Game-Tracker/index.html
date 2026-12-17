@@ -1,4 +1,4 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -22,18 +22,37 @@
 
   <main> 
   <!-- tool bar err gamesearch and addgame button for myself -->
-    <div class="toolbar>
+    <div class="toolbar">
       <input type = "text" id="gameSearch" placeholder = "Search game..." >
       <button id="openAddGameBtn"> Add Game </button>
     </div>
 
   <div id="gameGrid" class="card-grid"> </div>
     <!-- Add Game -->
-    <!-- add stuff later --!>
-    <div id="addGameModal1" class= "modal hidden">
-      <div id="gamegrid" class=card-grid>< /div>
+
     
-  <div id="gameGrid" class="card-grid"> </div>
+  
+        <!-- add game feature -->
+    <div id="addGameModal" class="modal hidden"> 
+      <div class="modal-box">
+        <h2>Add a Game</h2>
+        <form id="gameForm">
+          <label for="gameTitle">Game Title:</label>
+          <input type="text" id="gameTitle" required>
+
+          <label for="gameDesc">Description / Notes:</label>
+          <textarea id="gameDesc" rows="3" required></textarea>
+
+          <label for="gameImg">Game Image (PNG/JPG):</label>
+          <input type="file" id="gameImg" accept="image/*">
+
+          <div style="display:flex; gap:10px; margin-top:8px;">
+            <button type="submit">Add Game</button>
+            <button type="button" id="closeAddGameBtn" style="background:#444444;">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
   <!-- Game detail model -->
     <div id="gameDetailModal" class="modal hidden">
       <div class="modal-box">
@@ -44,10 +63,8 @@
       </div>
     </div>
   </main>
-  
 
   
-  </main>
   <footer>
       <p>&copy; 2026 Created by Sudesh Neupane</p>
   </footer> 
