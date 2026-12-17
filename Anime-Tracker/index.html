@@ -1,1 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anime Tracker</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
 
+  <header id="top-header">
+    <div>
+      <h1>Anime Tracker</h1> 
+      <p>My watched anime ranked by tier (S, A, B, C).</p>
+    </div>
+    <nav id="main-nav" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <a href="../Game-Tracker/index.html">Game Tracker</a>
+      <a href="../Anime-Tracker/index.html" class="active">Anime Tracker</a>
+      <a href="../Streak-Tracker/index.html">My Daily Streak</a>
+    </nav>
+  </header>
+  
+  <main>
+    <div class="toolbar> 
+      <input type="text" id="animeSearch" placeholder="Search anime..."
+    </div>
+
+    <!-- Tier list rows --> 
+    <!-- connect with js script later so that i can put stuff into it -->
+    <div id="tierContainer">
+      <div class="tier-row">
+        <div class="tier-label">S</div>
+        <div class="tier-items" data-tier="S"></div>
+      </div>
+      <div class="tier-row">
+        <div class="tier-label">A</div>
+        <div class="tier-items" data-tier="A"></div>
+      </div>
+      <div class="tier-row">
+        <div class="tier-label">B</div>
+        <div class="tier-items" data-tier="B"></div>
+      </div>
+      <div class="tier-row">
+        <div class="tier-label">C</div>
+        <div class="tier-items" data-tier="C"></div>
+      </div>
+    </div>
+
+    <!-- add anime button --> 
+    <button id="openAddAnimeBtn" class="floating-btn">+ Add Anime</button>
+
+    <!-- Add anime form model -->
+
+
+
+    <!-- Detailed view when clicking a card -->
+    
+  </main>
+  <footer>
+    <p>&copy; 2026 Created by Sudesh Neupane</p> 
+  </footer>
+  
+  <script src="script.js> </script>
+  </body>
+</html>
