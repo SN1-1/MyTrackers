@@ -2,7 +2,7 @@
 * {
   box-sizing: border-box;
 }
-<main, footer {
+main, footer {
   text-align: center;
 }
 
@@ -81,8 +81,8 @@ h1, h2, h3 {
   display: flex; 
   flex-wrap: wrap;
   justify-content: center; /* Center the bottom card underneath the top two */
-  gap: 16px;
-  max-width: 900px;
+  gap: 24px;
+  max-width: 1150px;
   margin: 0 auto;
 }
 
@@ -90,8 +90,8 @@ h1, h2, h3 {
   background-color: #1c1c1c;
   border: 1px solid #333333;
   border-radius: 8px;
-  padding: 18px;
-  flex: 0 1 calc(50% - 16px); /* Fits 2 cards on the top row, wraps the 3rd centered below */
+  padding: 28px 24px;
+  flex: 0 1 calc(50% - 24px); /* Fits 2 cards on the top row, wraps the 3rd centered below */
   transition: border-color 0.2s;
 }
 
