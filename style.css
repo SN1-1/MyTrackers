@@ -19,7 +19,41 @@ h1, h2, h3 {
 
 
 /* header & nav */
+#top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  background-color: #1a1a1a;
+  padding: 20px;
+  border: 2px solid #d90429;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
 
+#main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#main-nav a {
+  text-decoration: none;
+  color: #ffffff;
+  background-color: #262626;
+  font-weight: bold;
+  padding: 10px 16px;
+  border: 1px solid #d90429;
+  border-radius: 6px;
+}
+
+#main-nav a:hover,
+#main-nav a:focus-visible,
+#main-nav a.active {
+  background-color: #d90429;
+  color: #ffffff;
+}
 
 
 
