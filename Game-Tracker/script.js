@@ -1,6 +1,6 @@
 const games = JSON.parse(localStorage.getItem("gamesList"))|| [];
 
-const gameGrid = document.querySelector("gameGrid");
+const gameGrid = document.querySelector("#gameGrid");
 const gameSearch = document.querySelector("#gameSearch");
 const addGameModal = document.querySelector("#addGameModal");
 const gameDetailModal = document.querySelector("#gameDetailModal");
@@ -44,16 +44,17 @@ document.querySelector("#gameForm").addEventListener("submit", (e) => {
     renderGames(gameSearch.value);
     e.target.reset();
     addGameModal.classList.add("hidden");
-  };
+  }; 
 
   if (fileInput.files && fileInput.files[0]) {
     const reader = new FileReader();
     reader.onload = () => saveGame(reader.result);
     reader.readAsDataURL(fileInput.files[0]);
   } else {
-    saveGame(`https://placehold.co{encodeURIComponent(title)}`);
+        saveGame("https://placehold.co/300x180/1a1a1a/ff4d4d.png?text=" + encodeURIComponent(title));
   }
 });
+
 
 // Filter games while you type
 gameSearch.addEventListener("input", () => renderGames(gameSearch.value));
