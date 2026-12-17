@@ -30,3 +30,7 @@ function renderAnime(filterText = "") {
     row.appendChild(chip);
   });
 }
+// Open & close models
+document.querySelector("#openAddAnimeBtn").addEventListener("click", () => addModal.classList.remove("hidden"));
+document.querySelector("#closeAddAnimeBtn").addEventListener("click", () => addModal.classList.add("hidden"));
+document.querySelector("#closeDetailBtn").addEventListener("click", () => detailModal.classList.add("hidden"));
