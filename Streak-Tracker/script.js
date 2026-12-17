@@ -24,7 +24,7 @@ function renderStreaks() {
   checkExpiredStreaks();
   streakGrid.innerHTML = "";
 
-  streaks.forEach(item => {
+  streaks.forEach(item, index) => {
     const isActive = item.count > 0;
     const card = document.createElement("article");
     card.className = "card";
@@ -37,7 +37,15 @@ function renderStreaks() {
       <p style="font-size:22px; margin:8px 0;"><strong>Streak: ${item.count}</strong></p>
       <p style="color:#bbbbbb; margin:0;">Best Streak: ${item.best}</p>
       <p style="font-size:13px; color:#888888; margin-top:10px;">Click card to add +1</p>
+      <button type="button" class="delete-streak-btn" style="background:#444444; font-size: 13px; padding: 6px 12px;"> Delete </button>
     `;
+    // delete but doesn't trigger +1 streak
+     card.querySelector(".delete-streak-btn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      streaks.splice(index, 1);
+      localStorage.setItem("dailyStreaks", JSON.stringify(streaks));
+      renderStreaks();
+    });
 
     card.addEventListener("click", () => {
       const todayReset = new Date();
