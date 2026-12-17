@@ -3,13 +3,14 @@ const animeList = JSON.parse(localStorage.getItem("animeList")) || [];
 const addModal = document.querySelector("#addAnimeModal");
 const detailModal = document.querySelector("#detailModal");
 const animeSearch = document.querySelector("#animeSearch");
+let selectedAnimeIndex = null;
 
 
 function renderAnime(filterText = "") {
   document.querySelectorAll(".tier-items").forEach(row => row.innerHTML = "");
 
-  animeList.forEach(show => {
-    if (!show.name.toLowerCase().includes(filterText.toLowerCase())) return;
+  animeList.forEach(show, index) => {
+     if (!show.name.toLowerCase().includes(filterText.toLowerCase())) return;
 
     const row = document.querySelector(`.tier-items[data-tier="${show.rank}"]`);
     if (!row) return;
@@ -20,6 +21,7 @@ function renderAnime(filterText = "") {
 
     // Open detail popup when clicking an anime card
     chip.addEventListener("click", () => {
+      selectedAnimeIndex = index;
       document.querySelector("#detailImg").src = show.img;
       document.querySelector("#detailTitle").textContent = show.name;
       document.querySelector("#detailRank").textContent = show.rank;
@@ -30,6 +32,15 @@ function renderAnime(filterText = "") {
     row.appendChild(chip);
   });
 }
+document.querySelector("#deleteAnimeBtn").addEventListener("click", () => {
+  if (selectedAnimeIndex === null) return;
+  animeList.splice(selectedAnimeIndex, 1);
+  localStorage.setItem("animeList", JSON.stringify(animeList));
+  selectedAnimeIndex = null;
+  detailModal.classList.add("hidden");
+  renderAnime(animeSearch.value);
+});
+
 // Open & close models
 document.querySelector("#openAddAnimeBtn").addEventListener("click", () => addModal.classList.remove("hidden"));
 document.querySelector("#closeAddAnimeBtn").addEventListener("click", () => addModal.classList.add("hidden"));
