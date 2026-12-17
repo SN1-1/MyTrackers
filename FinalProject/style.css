@@ -15,3 +15,64 @@ body {
 h1, h2, h3 {
   color: #ff4d4d;
   margin-top: 0;
+
+
+
+/* header & nav */
+
+
+
+
+
+/* buttons */
+
+
+
+
+
+
+
+/* cards */
+
+
+
+/* Anime tier rows */
+
+
+
+
+
+/* Popup model (after you click it) */
+
+
+
+
+/* daily streak fire */
+
+
+/* footer */
+
+
+
+/* responsive device stuff */
+@media (min-width: 1025px) {
+  body {
+    margin: 20px 60px;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 12px;
+  }
+
+  #top-header, #main-nav {
+    flex-direction: column;
+    text-align: center;
+    width: 100%;
+  }
+
+  #main-nav a {
+    display: block;
+  }
+}
